@@ -781,7 +781,7 @@
         <div class="stat-pill"><span class="val">235</span><span class="lbl">Tutorials</span></div>
         <div class="stat-pill"><span class="val">235/235</span><span class="lbl">Solutions Included</span></div>
         <div class="stat-pill"><span class="val">103</span><span class="lbl">Auto-Tested</span></div>
-        <div class="stat-pill"><span class="val">December 03, 2026</span><span class="lbl">Generated</span></div>
+        <div class="stat-pill"><span class="val">December 07, 2026</span><span class="lbl">Generated</span></div>
       </div>
     </section>
 
@@ -6109,7 +6109,7 @@ if password == &quot;hello&quot;:
         <div class="exercise-title-row">
           <span class="ex-number">5.4</span>
           <h3>While Loops: Guess the Number</h3>
-          <div class="tags"><span class="tag tag-tests">1 I/O Test</span></div>
+          <div class="tags"><span class="tag tag-tests">2 I/O Tests</span></div>
         </div>
         <div class="exercise-meta">
           <span><strong>File:</strong> <code>while_loops_guess_the_number.py</code></span>
@@ -6174,7 +6174,7 @@ guess = 0
 while guess != secret:
     guess = int(input(&quot;Guess: &quot;))
 
-print(&quot;Correct! The secret number was&quot;, secret)
+print(&quot;Correct&quot;)
 ">Copy Solution</button>
         </div>
         <pre class="code-block solution-code"><code>secret <span class="tok-op">=</span> <span class="tok-num">7</span>
@@ -6183,7 +6183,7 @@ guess <span class="tok-op">=</span> <span class="tok-num">0</span>
 <span class="tok-kw">while</span> guess <span class="tok-op">!=</span> secret<span class="tok-op">:</span>
     guess <span class="tok-op">=</span> <span class="tok-bi">int</span><span class="tok-op">(</span><span class="tok-bi">input</span><span class="tok-op">(</span><span class="tok-str">&quot;Guess: &quot;</span><span class="tok-op">)</span><span class="tok-op">)</span>
 
-<span class="tok-bi">print</span><span class="tok-op">(</span><span class="tok-str">&quot;Correct! The secret number was&quot;</span><span class="tok-op">,</span> secret<span class="tok-op">)</span>
+<span class="tok-bi">print</span><span class="tok-op">(</span><span class="tok-str">&quot;Correct&quot;</span><span class="tok-op">)</span>
 </code></pre>
       </div>
         
@@ -6195,7 +6195,7 @@ guess <span class="tok-op">=</span> <span class="tok-num">0</span>
           <thead>
             <tr><th>Test Name</th><th>Simulated Inputs</th><th>Must Contain</th><th>Must Not Contain</th></tr>
           </thead>
-          <tbody><tr><td>Guesses 3 then 7</td><td><code>3</code>, <code>7</code></td><td><code>7</code></td><td>—</td></tr></tbody>
+          <tbody><tr><td>Guesses 3 then 7 -&gt; Correct</td><td><code>3</code>, <code>7</code></td><td><code>Correct</code></td><td>—</td></tr><tr><td>Guess 5 keeps asking, then 7 -&gt; Correct</td><td><code>5</code>, <code>7</code></td><td><code>Correct</code></td><td>—</td></tr></tbody>
         </table>
       </div>
         
@@ -6349,7 +6349,7 @@ guess <span class="tok-op">=</span> <span class="tok-num">0</span>
         <div class="exercise-title-row">
           <span class="ex-number">5.6</span>
           <h3>While Loops: Limited Attempts</h3>
-          <div class="tags"><span class="tag tag-tests">1 I/O Test</span></div>
+          <div class="tags"><span class="tag tag-tests">2 I/O Tests</span></div>
         </div>
         <div class="exercise-meta">
           <span><strong>File:</strong> <code>while_loops_limited_attempts.py</code></span>
@@ -6424,7 +6424,7 @@ while attempts &lt; 3 and word != &quot;apple&quot;:
     attempts = attempts + 1
 
 if word == &quot;apple&quot;:
-    print(&quot;Unlocked! You guessed&quot;, word)
+    print(&quot;Unlocked&quot;)
 else:
     print(&quot;Locked&quot;)
 ">Copy Solution</button>
@@ -6437,7 +6437,7 @@ word <span class="tok-op">=</span> <span class="tok-str">&quot;&quot;</span>
     attempts <span class="tok-op">=</span> attempts <span class="tok-op">+</span> <span class="tok-num">1</span>
 
 <span class="tok-kw">if</span> word <span class="tok-op">==</span> <span class="tok-str">&quot;apple&quot;</span><span class="tok-op">:</span>
-    <span class="tok-bi">print</span><span class="tok-op">(</span><span class="tok-str">&quot;Unlocked! You guessed&quot;</span><span class="tok-op">,</span> word<span class="tok-op">)</span>
+    <span class="tok-bi">print</span><span class="tok-op">(</span><span class="tok-str">&quot;Unlocked&quot;</span><span class="tok-op">)</span>
 <span class="tok-kw">else</span><span class="tok-op">:</span>
     <span class="tok-bi">print</span><span class="tok-op">(</span><span class="tok-str">&quot;Locked&quot;</span><span class="tok-op">)</span>
 </code></pre>
@@ -6451,7 +6451,7 @@ word <span class="tok-op">=</span> <span class="tok-str">&quot;&quot;</span>
           <thead>
             <tr><th>Test Name</th><th>Simulated Inputs</th><th>Must Contain</th><th>Must Not Contain</th></tr>
           </thead>
-          <tbody><tr><td>Finds &#x27;apple&#x27; on 2nd try</td><td><code>pear</code>, <code>apple</code></td><td><code>apple</code></td><td>—</td></tr></tbody>
+          <tbody><tr><td>Finds &#x27;apple&#x27; on 2nd try -&gt; Unlocked</td><td><code>pear</code>, <code>apple</code></td><td><code>Unlocked</code></td><td>—</td></tr><tr><td>3 wrong tries -&gt; Locked</td><td><code>pear</code>, <code>plum</code>, <code>kiwi</code></td><td><code>Locked</code></td><td><code>Unlocked</code></td></tr></tbody>
         </table>
       </div>
         
@@ -6707,7 +6707,7 @@ print(&quot;Goodbye&quot;)
           <thead>
             <tr><th>Test Name</th><th>Simulated Inputs</th><th>Must Contain</th><th>Must Not Contain</th></tr>
           </thead>
-          <tbody><tr><td>Choice 1 then q quits</td><td><code>1</code>, <code>q</code></td><td><code>Hello</code></td><td>—</td></tr></tbody>
+          <tbody><tr><td>Choice 1 then q -&gt; Hello and Goodbye</td><td><code>1</code>, <code>q</code></td><td><code>Hello</code>, <code>Goodbye</code></td><td>—</td></tr></tbody>
         </table>
       </div>
         
@@ -6731,7 +6731,7 @@ print(&quot;Goodbye&quot;)
         <div class="exercise-title-row">
           <span class="ex-number">5.9</span>
           <h3>While Loops: Age Check</h3>
-          <div class="tags"><span class="tag tag-tests">1 I/O Test</span></div>
+          <div class="tags"><span class="tag tag-tests">2 I/O Tests</span></div>
         </div>
         <div class="exercise-meta">
           <span><strong>File:</strong> <code>while_loops_age_check.py</code></span>
@@ -6813,7 +6813,7 @@ print(&quot;Age accepted:&quot;, age)
           <thead>
             <tr><th>Test Name</th><th>Simulated Inputs</th><th>Must Contain</th><th>Must Not Contain</th></tr>
           </thead>
-          <tbody><tr><td>Rejects 0, accepts 15</td><td><code>0</code>, <code>15</code></td><td><code>Age accepted: 15</code></td><td>—</td></tr></tbody>
+          <tbody><tr><td>Rejects 0, accepts 15</td><td><code>0</code>, <code>15</code></td><td><code>Age accepted: 15</code></td><td>—</td></tr><tr><td>Rejects 150, accepts 25</td><td><code>150</code>, <code>25</code></td><td><code>Age accepted: 25</code></td><td>—</td></tr></tbody>
         </table>
       </div>
         
