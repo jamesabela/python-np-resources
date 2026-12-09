@@ -781,7 +781,7 @@
         <div class="stat-pill"><span class="val">235</span><span class="lbl">Tutorials</span></div>
         <div class="stat-pill"><span class="val">235/235</span><span class="lbl">Solutions Included</span></div>
         <div class="stat-pill"><span class="val">103</span><span class="lbl">Auto-Tested</span></div>
-        <div class="stat-pill"><span class="val">December 07, 2026</span><span class="lbl">Generated</span></div>
+        <div class="stat-pill"><span class="val">December 10, 2026</span><span class="lbl">Generated</span></div>
       </div>
     </section>
 
@@ -40271,13 +40271,51 @@ function applyFilters() {
       : `Showing ${visibleCount} of ${cards.length} tutorials`;
 }
 
+function fallbackCopyText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-9999px';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (e) {
+    ok = false;
+  }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function flashCopyFeedback(btn, ok) {
+  if (!btn.dataset.origLabel) {
+    btn.dataset.origLabel = btn.textContent;
+  }
+  btn.textContent = ok ? 'Copied!' : 'Copy failed';
+  clearTimeout(btn._copyTimer);
+  btn._copyTimer = setTimeout(() => {
+    btn.textContent = btn.dataset.origLabel;
+  }, 1400);
+}
+
 function copyCode(btn) {
-  const code = btn.getAttribute('data-code') || '';
-  navigator.clipboard.writeText(code).then(() => {
-    const orig = btn.textContent;
-    btn.textContent = 'Copied!';
-    setTimeout(() => { btn.textContent = orig; }, 1400);
-  });
+  const block = btn.closest('.section-block');
+  const codeEl = block ? block.querySelector('pre code') : null;
+  const code = btn.getAttribute('data-code') || (codeEl ? codeEl.textContent : '') || '';
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(code).then(
+      () => flashCopyFeedback(btn, true),
+      () => flashCopyFeedback(btn, fallbackCopyText(code))
+    );
+  } else {
+    flashCopyFeedback(btn, fallbackCopyText(code));
+  }
 }
 </script>
 </body>
